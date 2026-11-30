@@ -170,6 +170,8 @@ immich:
               description: "Immich API key for programmatic access (generated in the Immich admin UI after first-run)"
               key: charly/api-key/immich
         volume:
+            # The photo library is single-writer DATA: exclusive (the default), one directory per
+            # deployment. Never `sharing: shared` — two servers writing one library corrupt it.
             - name: library
               path: "~/.immich/library"
             # Operator staging directory for bulk imports run inside the container. Immich has no
@@ -183,9 +185,12 @@ immich:
             - name: external
               path: "~/.immich/external"
             # The ML models the backend downloads on first use (CLIP, face, OCR). Wired through
-            # HF_HOME above; without that variable nothing writes here.
+            # HF_HOME above; without that variable nothing writes here. `sharing: shared` (D-VOL-1):
+            # one store per image box, so a re-created or sibling deployment re-uses the downloaded
+            # models instead of fetching them again.
             - name: models
               path: "~/.immich/models"
+              sharing: shared
         secret:
             - name: db-password
               env: DB_PASSWORD
