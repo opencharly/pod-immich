@@ -705,3 +705,16 @@ check-cachyos-immich-pod:
         probes:
             readiness:
                 command: curl -fsS http://127.0.0.1:2283/api/server/ping
+
+        plan:
+            - check: "the image's label carries the model cache's sharing contract — `charly box inspect` reports sharing: shared for `models` (a pre-change image carries no sharing, so this FAILS without the change)"
+              id: immich-models-shared
+              context:
+                - runtime
+              exit_status: 0
+              stdout:
+                - contains: immich-cdi-models
+                - contains: "\"sharing\": \"shared\""
+              command:
+                in_container: false
+                command: ${CHARLY_BIN} box inspect immich-cdi
