@@ -53,8 +53,7 @@ charly secrets set charly/api-key/immich <key>
 ## Layout
 
 - `charly.yml` — the `immich:` candy entity plus its `skill:` entity.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
-- `CHANGELOG/` — per-CalVer history.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
